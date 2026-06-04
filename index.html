@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higgins Home Service — Barrie, ON | Painting • Drywall • Repairs • Maintenance</title>
+    <meta name="description" content="Family-run home services in Barrie, Ontario. Painting, drywall, repairs, and home maintenance — quality craftsmanship since 1985. Call 705-716-5857.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --navy: #1B2A47;
+            --navy-dark: #0F1D33;
+            --navy-light: #2C3E5A;
+            --cream: #F5F0E8;
+            --cream-dark: #E8DCC8;
+            --brass: #C8A96E;
+            --brass-light: #D4BC8A;
+            --brass-dark: #A8894E;
+            --white: #FFFFFF;
+            --text-dark: #2D2D2D;
+            --text-light: #6B6B6B;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--text-dark);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVIGATION ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--navy);
+            z-index: 1000;
+            padding: 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--brass);
+            font-size: 1.35rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+        .nav-logo i { font-size: 1.5rem; color: var(--brass-light); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color var(--transition);
+            font-family: 'Arial', sans-serif;
+        }
+        .nav-links a:hover { color: var(--brass-light); }
+        .nav-phone {
+            color: var(--brass-light);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-family: 'Arial', sans-serif;
+        }
+        .nav-phone i { margin-right: 6px; }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(15,29,51,0.85) 0%, rgba(27,42,71,0.75) 50%, rgba(44,62,90,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--brass);
+            color: var(--navy-dark);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            font-family: 'Arial', sans-serif;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero h1 span { color: var(--brass-light); }
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            color: var(--cream-dark);
+            margin-bottom: 36px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-family: 'Arial', sans-serif;
+        }
+        .btn-primary {
+            background: var(--brass);
+            color: var(--navy-dark);
+        }
+        .btn-primary:hover {
+            background: var(--brass-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .btn-outline {
+            border-color: var(--cream);
+            color: var(--cream);
+        }
+        .btn-outline:hover {
+            background: var(--cream);
+            color: var(--navy-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ── SECTION COMMON ── */
+        section { padding: 90px 24px; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            text-align: center;
+            color: var(--brass-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-family: 'Arial', sans-serif;
+        }
+        .section-title {
+            text-align: center;
+            color: var(--navy);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--brass);
+            margin: 20px auto 40px;
+            border-radius: 2px;
+        }
+
+        /* ── SERVICES ── */
+        #services { background: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .service-card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .service-card-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, var(--cream));
+        }
+        .service-card-body {
+            padding: 24px 20px 30px;
+        }
+        .service-card-body i {
+            font-size: 2.2rem;
+            color: var(--brass);
+            margin-bottom: 14px;
+        }
+        .service-card-body h3 {
+            color: var(--navy);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .service-card-body p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ── ABOUT ── */
+        #about { background: var(--navy); color: var(--cream); }
+        #about .section-title { color: var(--white); }
+        #about .section-subtitle { color: var(--cream-dark); }
+        #about .divider { background: var(--brass-light); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 3px solid var(--brass);
+            border-radius: calc(var(--radius) + 8px);
+            z-index: 0;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            position: relative;
+            z-index: 1;
+            border-radius: var(--radius);
+        }
+        .about-text h3 {
+            font-size: 1.6rem;
+            color: var(--brass-light);
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            color: var(--cream-dark);
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .about-highlight {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--brass-light);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .about-highlight i { font-size: 1.2rem; }
+
+        /* ── CONTACT ── */
+        #contact { background: var(--cream); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--brass);
+            margin-top: 3px;
+        }
+        .contact-item strong {
+            display: block;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+        .contact-item span, .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        .contact-phone-big {
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+            margin-top: 10px;
+            transition: color var(--transition);
+        }
+        .contact-phone-big:hover { color: var(--brass-dark); }
+        .contact-phone-big i { color: var(--brass); margin-right: 10px; }
+        .contact-map {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 350px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy-dark);
+            color: var(--cream-dark);
+            text-align: center;
+            padding: 30px 24px;
+            font-size: 0.9rem;
+            font-family: 'Arial', sans-serif;
+        }
+        footer .footer-logo {
+            color: var(--brass);
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        footer a { color: var(--brass-light); text-decoration: none; }
+
+        /* ── MOBILE ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--navy);
+                padding: 16px 24px;
+                gap: 14px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            }
+            .hamburger { display: block; }
+            .nav-phone { display: none; }
+            .nav-phone-mobile {
+                display: block;
+                color: var(--brass-light);
+                padding: 8px 0;
+                font-weight: bold;
+            }
+
+            .hero { background-attachment: scroll; min-height: 80vh; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .about-image::before { display: none; }
+            .contact-map { height: 250px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 769px) {
+            .nav-phone-mobile { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <i class="fa-solid fa-house-chimney"></i> Higgins Home Service
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="nav-phone-mobile"><a href="tel:+17057165857"><i class="fa-solid fa-phone"></i> 705-716-5857</a></li>
+        </ul>
+        <a href="tel:+17057165857" class="nav-phone"><i class="fa-solid fa-phone"></i> 705-716-5857</a>
+        <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Serving Barrie Since 1985</span>
+        <h1>Your Home, <span>Our Care</span></h1>
+        <p>Family-run home services delivering quality painting, drywall, repairs &amp; maintenance to Barrie and Simcoe County.</p>
+        <div class="hero-buttons">
+            <a href="#services" class="btn btn-primary">Our Services</a>
+            <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services">
+    <div class="section-inner">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Complete Home Services</h2>
+        <p class="section-subtitle">From a fresh coat of paint to full drywall installation — we handle it all with care and craftsmanship.</p>
+        <div class="divider"></div>
+
+        <div class="services-grid">
+
+            <!-- Painting -->
+            <div class="service-card">
+                <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=600&q=80');"></div>
+                <div class="service-card-body">
+                    <i class="fa-solid fa-paint-roller"></i>
+                    <h3>Painting</h3>
+                    <p>Interior &amp; exterior painting with premium finishes. Color consultation included.</p>
+                </div>
+            </div>
+
+            <!-- Drywall -->
+            <div class="service-card">
+                <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80');"></div>
+                <div class="service-card-body">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Drywall</h3>
+                    <p>Installation, taping, mudding &amp; seamless finishing for new builds and renovations.</p>
+                </div>
+            </div>
+
+            <!-- Repairs -->
+            <div class="service-card">
+                <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80');"></div>
+                <div class="service-card-body">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h3>Repairs</h3>
+                    <p>General home repairs — from leaky faucets to door adjustments. No job too small.</p>
+                </div>
+            </div>
+
+            <!-- Maintenance -->
+            <div class="service-card">
+                <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80');"></div>
+                <div class="service-card-body">
+                    <i class="fa-solid fa-house-circle-check"></i>
+                    <h3>Maintenance</h3>
+                    <p>Seasonal checkups, gutter cleaning, deck care &amp; preventive home upkeep.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+    <div class="section-inner">
+        <p class="section-label" style="color:var(--brass-light);">Our Story</p>
+        <h2 class="section-title">Family-Run, Quality-Driven</h2>
+        <p class="section-subtitle">Three generations of home service expertise — treating every Barrie home like our own.</p>
+        <div class="divider"></div>
+
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=700&q=80" alt="Higgins family home service" loading="lazy">
+            </div>
+            <div class="about-text">
+                <h3>Rooted in Barrie, Built on Trust</h3>
+                <p>Higgins Home Service started in 1985 when <strong>Bill Higgins</strong> — a skilled carpenter and painter — decided Barrie homeowners deserved better. What began as a one-man operation has grown into a trusted family business serving all of Simcoe County.</p>
+                <p>Today, Bill's son <strong>Mike Higgins</strong> leads the team with the same values: honest pricing, meticulous work, and treating every customer like family. We don't cut corners — we sand them smooth.</p>
+                <div class="about-highlights">
+                    <div class="about-highlight"><i class="fa-solid fa-circle-check"></i> Licensed &amp; Insured</div>
+                    <div class="about-highlight"><i class="fa-solid fa-circle-check"></i> Free Estimates</div>
+                    <div class="about-highlight"><i class="fa-solid fa-circle-check"></i> 5-Star Reviews</div>
+                    <div class="about-highlight"><i class="fa-solid fa-circle-check"></i> Satisfaction Guaranteed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact">
+    <div class="section-inner">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's Talk About Your Home</h2>
+        <p class="section-subtitle">Call us for a free, no-obligation estimate — we'd love to hear about your project.</p>
+        <div class="divider"></div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Reach Out Today</h3>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <a href="tel:+17057165857" class="contact-phone-big">
+                            <i class="fa-solid fa-phone-volume"></i> 705-716-5857
+                        </a>
+                        <span style="display:block;margin-top:4px;">Call or text — we respond fast!</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Service Area</strong>
+                        <span>Barrie, ON &amp; Simcoe County<br>Innisfil, Angus, Oro-Medonte &amp; beyond</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong>Hours</strong>
+                        <span>Monday – Friday: 7am – 6pm<br>Saturday: 8am – 2pm<br>Sunday: Closed</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-tag"></i>
+                    <div>
+                        <strong>Free Estimates</strong>
+                        <span>No obligation. No pressure. Just honest advice from a family who cares.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d45631.33604026134!2d-79.70500288731676!3d44.37893424459812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882abe9b4e4d23db%3A0x5037b28c7231d50!2sBarrie%2C%20ON!5e0!3m2!1sen!2sca!4v1717430275668!5m2!1sen!2sca"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Barrie, Ontario service area">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+    <p class="footer-logo"><i class="fa-solid fa-house-chimney"></i> Higgins Home Service</p>
+    <p>Proudly serving Barrie &amp; Simcoe County since 1985</p>
+    <p style="margin-top:6px;"><a href="tel:+17057165857"><i class="fa-solid fa-phone"></i> 705-716-5857</a></p>
+    <p style="margin-top:20px;font-size:0.8rem;">&copy; 2025 Higgins Home Service. All rights reserved.</p>
+</footer>
+
+<!-- ── Mobile Nav Toggle ── -->
+<script>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+</script>
+
+</body>
+</html>
